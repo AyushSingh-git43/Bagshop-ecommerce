@@ -5,4 +5,4 @@ const router = express.Router();
     res.send("users router is working")
  })
  
- module.exports = router
+ module.exports = router;
