@@ -7,7 +7,8 @@ const userSchema = mongoose.Schema({
         minLength: 3,
     },
     email: String,
-    Password: String,
+
+    password: String,
     cart:{
         type: Array,
         default: []

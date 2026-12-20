@@ -5,7 +5,7 @@ const config =require("config")
 const dbgr = require('debug')("development:mongoose");
 
 mongoose
-.connect(`${config.get("MONGODB_URI")}/Scatch`)
+.connect(config.get("MONGODB_URI"),{dbName:"scatch"})
 
 .then(function(){
     dbgr("mongoose connected successfully")
