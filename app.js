@@ -7,6 +7,8 @@ const ownersRouter = require("./routes/ownersRouter")
 const usersRouter = require("./routes/usersRouter")
 const productRouter = require("./routes/productRouter")
 
+require("dotenv").config();
+
 app.set("view engine","ejs");
 
 app.use(express.urlencoded({extended:true}));
