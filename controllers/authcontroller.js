@@ -3,6 +3,10 @@ const jwt = require("jsonwebtoken");
 const {generateToken} = require("../utils/generateToken")
 const userModel = require("../models/user-model")
 
+
+//User register//
+
+
 module.exports.registerUser = async(req,res)=>{
     try{
          let{userName,email,password}= req.body;
@@ -35,3 +39,51 @@ module.exports.registerUser = async(req,res)=>{
       res.send(err.message || "Failed to register user")
    }
     }
+
+      // User login//
+
+
+    module.exports.loginUser = async(req,res)=>{
+      try{
+         let {email,password} = req.body;
+         const user = await userModel.findOne({email});
+         if(!user){
+            return res.status(500).send("user not exist || you have to create account first")
+         }
+         const isMatch = await  bcrypt.compare(password , user.password)
+            
+            if(!isMatch){
+               return res.status(409).send("Invalid password")
+            }
+            const token = generateToken(user);
+            res.cookie("token",token, {
+               httpOnly:true,
+               sameSite:"lax"
+            })
+            return res.status(201).send("user loggedIn successfully ")
+         
+         
+         }catch(err){
+            res.send("login failed")
+
+         }
+      }
+
+
+     // User logout//
+
+     
+      module.exports.logoutUser = async(req,res) => {
+       try{
+
+         res.clearCookie("token",
+            {httpOnly:true,
+              sameSite:"lax"
+            });
+         res.send("user logout successfully")
+
+       }catch(err){
+         return res.status(500).send(err.message)
+       }
+      }
+    
