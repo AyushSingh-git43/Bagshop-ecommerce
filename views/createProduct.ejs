@@ -6,95 +6,86 @@
     <title>Create Product</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="flex flex-col md:flex-row min-h-screen bg-zinc-900 text-zinc-100 ">
-    
-    <aside class="w-full md:w-64 md:min-h-screen bg-zinc-950 p-6 md:border-b-0 md:border-r border-zinc-800 shrink-0 text-white ">
+<body class="flex flex-col md:flex-row min-h-screen bg-zinc-900 text-zinc-100">
+
+    <aside class="w-full md:w-64 md:min-h-screen bg-zinc-950 p-6 md:border-b-0 md:border-r border-zinc-800 shrink-0 text-white">
         <div class="flex flex-col gap-2 font-semibold text-white text-2xl p-2">
-        <h1>Scatch <span class="text-blue-500">Admin</span></h1>
-        </div>
-        <div class="flex md:flex-col gap-2 mt-4">
-        <a href="/products" 
-        class=" text-sm px-4 py-2 rounded-lg hover:bg-zinc-800 hover:text-white transition "
-        > All Products</a>
-        <a href="/Product/create" 
-        class=" text-sm px-4 py-2 rounded-lg hover:bg-zinc-800 hover:text-white transition "
-        > Create Products</a>
+            <h1>Scatch <span class="text-blue-500">Admin</span></h1>
         </div>
 
+        <nav class="flex md:flex-col gap-2 mt-4">
+            <a href="/product" class="text-sm px-4 py-2 rounded-lg hover:bg-zinc-800 hover:text-white transition">All Products</a>
+            <a href="/owners/admin" class="text-sm px-4 py-2 rounded-lg bg-zinc-800 text-white transition">Create Products</a>
+            <a href="/home" class="text-sm px-4 py-2 rounded-lg hover:bg-zinc-800 hover:text-white transition">Home</a>
+            <a href="/cart" class="text-sm px-4 py-2 rounded-lg hover:bg-zinc-800 hover:text-white transition">Cart</a>
+            <a href="/myAccount" class="text-sm px-4 py-2 rounded-lg hover:bg-zinc-800 hover:text-white transition">My Account</a>
+        </nav>
     </aside>
 
     <main class="flex-1 p-6 md:p-10">
         <div class="max-w-xl">
-        <h2 class="text-2xl font-semibold mb-1 ">Create New Product</h2>
-        <p class="text-sm text-zinc-400 mb-7 "> Add a new bag for scatch catalog.</p>
+            <h2 class="text-2xl font-semibold mb-1">Create New Product</h2>
+            <p class="text-sm text-zinc-400 mb-7">Add a new bag for scatch catalog.</p>
 
-        <form 
-        action="products/create"
-        method="post"
-        enctype="multipart/form-data"
-        class="bg-zinc-950/60 border border-zinc-700 rounded-xl p-6 flex flex-col gap-6"
-        >
-        <div class="flex flex-col gap-1.5">
-            <label class=" text-sm text-zinc-400 font-medium uppercase tracking-wider" >Product Image</label>
-            <input
-            type="file"
-            name="image"
-            required
-            class="text-sm text-zinc-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-zinc-800 file:text-zinc-100 hover:file-zinc-700 file:cursor-pointer ">
+            <form
+                action="/owners/createProduct"
+                method="post"
+                enctype="multipart/form-data"
+                class="bg-zinc-950/60 border border-zinc-700 rounded-xl p-6 flex flex-col gap-6"
+            >
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm text-zinc-400 font-medium uppercase tracking-wider">Product Image</label>
+                    <input
+                        type="file"
+                        name="image"
+                        required
+                        class="text-sm text-zinc-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-zinc-800 file:text-zinc-100 hover:file:bg-zinc-700 file:cursor-pointer"
+                    >
+                </div>
 
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm text-zinc-400 font-medium uppercase">Product Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="e.g. Urban Leather Tote"
+                        required
+                        class="px-5 py-2 rounded-lg border border-zinc-700 bg-zinc-900 outline-none placeholder-zinc-500 focus:border-2 focus:border-blue-600"
+                    >
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div class="flex flex-col gap-1.5">
+                        <label for="price" class="text-sm text-zinc-400 font-medium uppercase">Price</label>
+                        <input
+                            id="price"
+                            type="number"
+                            name="price"
+                            placeholder="1999"
+                            required
+                            class="px-5 py-2 rounded-lg border border-zinc-700 bg-zinc-900 outline-none placeholder-zinc-500 focus:border-2 focus:border-blue-600"
+                        >
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label for="discount" class="text-sm text-zinc-400 font-medium uppercase">Discount</label>
+                        <input
+                            id="discount"
+                            type="number"
+                            name="discount"
+                            placeholder="0"
+                            class="px-5 py-2 rounded-lg border border-zinc-700 bg-zinc-900 outline-none placeholder-zinc-500 focus:border-2 focus:border-blue-600"
+                        >
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="rounded-xl px-5 py-2 bg-blue-600 w-fit hover:bg-blue-700 cursor-pointer"
+                >
+                    Create Product
+                </button>
+            </form>
         </div>
-        
-        <div class="flex flex-col gap-1.5">
-            <label class=" text-sm text-zinc-400 font-medium uppercase" >Product Name</label>
-            <input
-            type="text"
-            name="name"
-            placeholder="e.g. Urban Leather Tote"
-            required
-            class=" px-5 py-2 rounded-lg border border-zinc-700 bg-zinc-900 outline-none placeholder-zinc-500 focus:border-2 focus:border-blue-600 ">
-
-        </div>
-
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <div class="flex flex-col  gap-1.5">
-
-            <label for="price" class=" text-sm text-zinc-400 font-medium uppercase" >Price</label>
-            <input
-            id="price"
-            type="number"
-            name="price"
-            placeholder="1999"
-            required
-            class=" px-5 py-2 rounded-lg border border-zinc-700 bg-zinc-900 outline-none placeholder-zinc-500 focus:border-2 focus:border-blue-600 ">
-
-            </div>
-        <div class="flex flex-col  gap-1.5">
-
-            <label for="discount" class=" text-sm text-zinc-400 font-medium uppercase" >Price</label>
-            <input
-            id="discount"
-            type="number"
-            name="discount"
-            placeholder="1999"
-            required
-            class=" px-5 py-2 rounded-lg border border-zinc-700 bg-zinc-900 outline-none placeholder-zinc-500 focus:border-2 focus:border-blue-600 ">
-
-            </div>
-
-        </div>
-        <button type="submit" 
-        class="rounded-xl px-5 py-2 bg-blue-600 w-fit hover:bg-blue-700 cursor-pointer "
-        >Create Product</button>
-        
-
-        </form>
-        </div>
-    </main>
-
-
-</body>
-
     </main>
 </body>
 </html>
