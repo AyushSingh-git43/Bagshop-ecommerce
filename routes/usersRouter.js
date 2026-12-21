@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const {registerUser , loginUser,logoutUser} = require("../controllers/authcontroller") 
+const {registerUser , loginUser,logoutUser} = require("../controllers/authcontroller"); 
+const isLoggedIn = require("../middlewares/isLoggedIn");
 
 
  router.get('/',(req,res) => {

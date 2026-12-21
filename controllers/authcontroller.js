@@ -1,7 +1,8 @@
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken");
 const {generateToken} = require("../utils/generateToken")
-const userModel = require("../models/user-model")
+const userModel = require("../models/user-model");
+const isLoggedIn = require("../middlewares/isLoggedIn");
 
 
 //User register//
@@ -72,7 +73,7 @@ module.exports.registerUser = async(req,res)=>{
 
      // User logout//
 
-     
+
       module.exports.logoutUser = async(req,res) => {
        try{
 
