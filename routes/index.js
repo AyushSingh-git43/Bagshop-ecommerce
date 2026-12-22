@@ -13,8 +13,7 @@ router.get("/shop", isLoggedIn, async (req, res) => {
   try {
     const products = await productModel.find();
     const success = req.flash("success");
-     return res.render("shop", { products, success });
-    
+    return res.render("shop", { products, success });
   } catch (err) {
     console.error(err);
     req.flash("error", "Failed to load shop products.");
@@ -41,7 +40,7 @@ router.get("/cart/add/:id", isLoggedIn, async (req, res) => {
     await user.save();
 
     req.flash("success", "Added to cart.");
-    return res.redirect("/shop");
+    return res.redirect("/cart");
   } catch (err) {
     console.error(err);
     req.flash("error", "Could not add product to cart.");
@@ -58,7 +57,7 @@ router.get("/cart", isLoggedIn, async (req, res) => {
       return res.redirect("/");
     }
 
-    // Filter out nulls in case a product was deleted from the DB after being added
+    // Filter out nulls in case a product was deleted after being added
     const cart = (user.cart || []).filter(Boolean);
 
     const totalMRP = cart.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
@@ -79,7 +78,7 @@ router.get("/cart", isLoggedIn, async (req, res) => {
   } catch (err) {
     console.error(err);
     req.flash("error", "Failed to load cart.");
-    return res.redirect("/shop/shop");
+    return res.redirect("/shop");
   }
 });
 
@@ -104,6 +103,56 @@ router.get("/cart/remove/:id", isLoggedIn, async (req, res) => {
     console.error(err);
     req.flash("error", "Failed to remove item.");
     return res.redirect("/cart");
+  }
+});
+
+// User profile
+router.get("/profile", isLoggedIn, async (req, res) => {
+  try {
+    const user = await userModel.findById(req.user._id).select("-password");
+    if (!user) {
+      req.flash("error", "User not found.");
+      return res.redirect("/");
+    }
+
+    const success = req.flash("success");
+    const error = req.flash("error");
+    return res.render("profile", { user, success, error });
+  } catch (err) {
+    console.error(err);
+    req.flash("error", "Failed to load profile.");
+    return res.redirect("/shop");
+  }
+});
+router.post("/profile", isLoggedIn, async (req, res) => {
+  try {
+    const userName = req.body.userName?.trim();
+    const contactRaw = req.body.contact?.trim();
+
+    if (!userName || userName.length < 3) {
+      req.flash("error", "Username must be at least 3 characters.");
+      return res.redirect("/profile");
+    }
+
+    const update = { userName };
+    if (contactRaw) {
+      const contactNum = Number(contactRaw);
+      if (Number.isNaN(contactNum)) {
+        req.flash("error", "Contact must be a valid number.");
+        return res.redirect("/profile");
+      }
+      update.contact = contactNum;
+    } else {
+      update.contact = undefined;
+    }
+
+    await userModel.findByIdAndUpdate(req.user._id, update, { runValidators: true });
+    req.flash("success", "Profile updated.");
+    return res.redirect("/profile");
+  } catch (err) {
+    console.error(err);
+    req.flash("error", "Could not update profile.");
+    return res.redirect("/profile");
   }
 });
 
