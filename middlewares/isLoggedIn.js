@@ -1,27 +1,30 @@
 const jwt = require("jsonwebtoken");
-const userModel = require("../models/user-model")
+const userModel = require("../models/user-model");
 
-module.exports = async (req,res,next) => {
+module.exports = async (req, res, next) => {
+  const token = req.cookies?.token;
 
-        if(!req.cookies.token){
-            req.flash("error","you need to login first ")
-            return res.redirect("/users/login")
-        }
+  if (!token) {
+    req.flash("error", "You need to login first.");
+    return res.redirect("/");
+  }
 
-        try{
-        const decoded = jwt.verify(req.cookies.token, process.env.JWT_KEY);
-        const user = await userModel
-        .findOne({email: decoded.email})
-        .select("-password");
-         
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_KEY);
+    const user = await userModel
+      .findOne({ email: decoded.email })
+      .select("-password");
 
-        req.user = user;
-        next();
-
-    }catch(err){
-        res.flash("error","something went wrong");
-        res.redirect('/')
-
+    if (!user) {
+      req.flash("error", "Account not found. Please login again.");
+      return res.redirect("/");
     }
 
-}
+    req.user = user;
+    return next();
+  } catch (err) {
+    console.error("isLoggedIn error:", err.message);
+    req.flash("error", "Session expired or invalid. Please login again.");
+    return res.redirect("/");
+  }
+};

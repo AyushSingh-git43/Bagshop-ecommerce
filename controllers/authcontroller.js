@@ -61,7 +61,7 @@ module.exports.registerUser = async(req,res)=>{
                httpOnly:true,
                sameSite:"lax"
             })
-            return res.status(201).send("user loggedIn successfully ")
+            return res.status(201).redirect("/shop/shop")
          
          
          }catch(err){
@@ -81,7 +81,8 @@ module.exports.registerUser = async(req,res)=>{
             {httpOnly:true,
               sameSite:"lax"
             });
-         res.send("user logout successfully")
+         res.redirect("/users/login")
+
 
        }catch(err){
          return res.status(500).send(err.message)

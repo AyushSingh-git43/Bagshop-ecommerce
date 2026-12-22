@@ -10,6 +10,7 @@ const usersRouter = require("./routes/usersRouter");
 const productRouter = require("./routes/productRouter");
 const flash = require("connect-flash");
 const session = require("express-session")
+const shop = require("./routes/index")
 
 
 app.set("view engine","ejs");
@@ -33,7 +34,8 @@ app.use(flash())
 
  app.use("/owners",ownersRouter);
  app.use("/users",usersRouter);
- app.use("/product",productRouter)
+ app.use("/product",productRouter);
+ app.use("/shop",shop);
 
 app.listen(3000,()=>{
     console.log("server running on port 3000")
