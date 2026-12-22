@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart | Scatch</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-zinc-900 text-zinc-100">
+
+  <!-- Top Navbar -->
+  <header class="bg-zinc-950 border-b border-zinc-800 sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/shop" class="text-2xl font-semibold text-white">
+        Scatch <span class="text-blue-500">Cart</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm text-zinc-300">
+        <a href="/shop/shop" class="hover:text-white transition">Shop</a>
+        <a href="/shop/cart" class="text-white font-medium">Cart (<%= cart ? cart.length : 0 %>)</a>
+        <a href="/owners/admin" class="hover:text-white transition">Admin</a>
+        <a href="/users/logout" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-10">
+    <!-- Flash Banners -->
+    <% if (typeof success !== "undefined" && success && success.length > 0) { %>
+      <div class="mb-6 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
+        <%= success[0] %>
+      </div>
+    <% } %>
+    <% if (typeof error !== "undefined" && error && error.length > 0) { %>
+      <div class="mb-6 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+        <%= error[0] %>
+      </div>
+    <% } %>
+
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-semibold">Shopping Cart</h1>
+        <p class="text-sm text-zinc-400 mt-1">
+          <%= cart ? cart.length : 0 %> item(s) ready for checkout
+        </p>
+      </div>
+      <a href="/shop/shop" class="text-sm text-blue-400 hover:text-blue-300 transition">
+        ← Continue Shopping
+      </a>
+    </div>
+
+    <% if (cart && cart.length > 0) { %>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <!-- Cart Items -->
+        <div class="lg:col-span-2 space-y-4">
+          <% cart.forEach((item) => {
+               const discount = Number(item.discount) || 0;
+               const finalPrice = Math.max(0, (Number(item.price) || 0) - discount);
+          %>
+            <div class="bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-center">
+              <a href="/product/<%= item._id %>" class="w-full sm:w-28 h-28 rounded-lg overflow-hidden bg-zinc-900 shrink-0">
+                <% if (item.image) { %>
+                  <img
+                    src="data:image/jpeg;base64,<%= Buffer.isBuffer(item.image) ? item.image.toString('base64') : item.image %>"
+                    alt="<%= item.name %>"
+                    class="w-full h-full object-cover"
+                  />
+                <% } else { %>
+                  <div class="w-full h-full flex items-center justify-center text-xs text-zinc-500">No Image</div>
+                <% } %>
+              </a>
+
+              <div class="flex-1 w-full">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <a href="/product/<%= item._id %>" class="text-lg font-semibold text-white hover:text-blue-400 transition">
+                      <%= item.name %>
+                    </a>
+                    <p class="text-xs text-zinc-400 mt-1">ID: <%= item._id %></p>
+                  </div>
+                  <a
+                    href="/cart/remove/<%= item._id %>"
+                    class="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-red-500/20 hover:text-red-300 border border-zinc-700 transition"
+                  >
+                    Remove
+                  </a>
+                </div>
+
+                <div class="flex items-center gap-3 mt-4">
+                  <span class="text-lg font-semibold text-blue-400">₹<%= finalPrice %></span>
+                  <% if (discount > 0) { %>
+                    <span class="text-sm text-zinc-500 line-through">₹<%= item.price %></span>
+                    <span class="text-xs px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                      Save ₹<%= discount %>
+                    </span>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+        <!-- Price Breakdown -->
+        <aside class="bg-zinc-950/80 border border-zinc-800 rounded-2xl p-6 space-y-4 sticky top-24">
+          <h2 class="text-xl font-semibold">Price Details</h2>
+
+          <div class="space-y-3 text-sm border-y border-zinc-800 py-4">
+            <div class="flex justify-between text-zinc-300">
+              <span>Total MRP</span>
+              <span>₹<%= totalMRP %></span>
+            </div>
+            <div class="flex justify-between text-emerald-400">
+              <span>Discount on MRP</span>
+              <span>- ₹<%= totalDiscount %></span>
+            </div>
+            <div class="flex justify-between text-zinc-300">
+              <span>Platform Fee</span>
+              <span>₹0</span>
+            </div>
+            <div class="flex justify-between text-zinc-300">
+              <span>Shipping</span>
+              <span class="text-emerald-400">FREE</span>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center text-lg font-semibold">
+            <span>Total Amount</span>
+            <span class="text-blue-400">₹<%= finalTotal %></span>
+          </div>
+
+          <button
+            type="button"
+            onclick="alert('Checkout flow coming next!')"
+            class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium transition cursor-pointer"
+          >
+            Proceed to Checkout
+          </button>
+        </aside>
+      </div>
+    <% } else { %>
+      <div class="bg-zinc-950/60 border border-zinc-800 rounded-xl p-12 text-center max-w-lg mx-auto">
+        <p class="text-zinc-200 font-medium text-lg">Your cart is empty</p>
+        <p class="text-sm text-zinc-400 mt-1 mb-6">Browse the shop and add a bag to get started.</p>
+        <a href="/shop" class="inline-block px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-sm font-medium transition">
+          Go to Shop
+        </a>
+      </div>
+    <% } %>
+  </main>
+
+</body>
+</html>
