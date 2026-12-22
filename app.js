@@ -35,7 +35,7 @@ app.use(flash())
  app.use("/owners",ownersRouter);
  app.use("/users",usersRouter);
  app.use("/product",productRouter);
- app.use("/shop",shop);
+ app.use("/",shop);
 
 app.listen(3000,()=>{
     console.log("server running on port 3000")
